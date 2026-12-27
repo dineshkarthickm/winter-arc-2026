@@ -40,7 +40,13 @@ double get_number(const char *json, const char *key) {
     char search_key[80];
     snprintf(search_key, sizeof(search_key), "\"%s\":", key);
 
-    const char *position = strstr(json, search_key);
+    /* Search inside the "current" object, not the units object. */
+    const char *current = strstr(json, "\"current\":");
+    if (current == NULL) {
+        return -9999;
+    }
+
+    const char *position = strstr(current, search_key);
     if (position == NULL) {
         return -9999;
     }
