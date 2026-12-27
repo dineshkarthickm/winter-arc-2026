@@ -3,6 +3,7 @@
 int main() {
     int mark1, mark2, mark3, mark4, mark5;
     int total;
+    float average;
 
     printf("STUDENT MARKS CALCULATOR\n");
     printf("-----------------------\n");
@@ -15,8 +16,10 @@ int main() {
     scanf("%d", &mark5);
 
     total = mark1 + mark2 + mark3 + mark4 + mark5;
+    average = total / 5.0;
 
     printf("\nTotal Marks = %d / 500\n", total);
+    printf("Average = %.2f\n", average);
 
     return 0;
 }
