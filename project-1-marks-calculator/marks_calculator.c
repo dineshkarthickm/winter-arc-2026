@@ -2,6 +2,7 @@
 
 int main() {
     int mark1, mark2, mark3, mark4, mark5;
+    int total;
 
     printf("STUDENT MARKS CALCULATOR\n");
     printf("-----------------------\n");
@@ -12,6 +13,10 @@ int main() {
     scanf("%d", &mark3);
     scanf("%d", &mark4);
     scanf("%d", &mark5);
+
+    total = mark1 + mark2 + mark3 + mark4 + mark5;
+
+    printf("\nTotal Marks = %d / 500\n", total);
 
     return 0;
 }
