@@ -16,7 +16,7 @@ int main() {
     scanf("%d", &mark4);
     scanf("%d", &mark5);
 
-    /* Check that every mark is between 0 and 100. */
+    
     if (mark1 < 0 || mark1 > 100 ||
         mark2 < 0 || mark2 > 100 ||
         mark3 < 0 || mark3 > 100 ||
@@ -29,10 +29,7 @@ int main() {
     total = mark1 + mark2 + mark3 + mark4 + mark5;
     average = total / 5.0;
 
-    /*
-     * SAMPLE grade scale only.
-     * Change these limits to match your college's official rules.
-     */
+ 
     if (average >= 90) {
         grade = 'A';
     } else if (average >= 80) {
