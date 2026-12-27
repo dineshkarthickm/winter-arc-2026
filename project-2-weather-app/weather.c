@@ -1,8 +1,3 @@
-/*
- * Simple C Weather App
- * Gets current weather for Madurai using the free Open-Meteo API.
- * This project uses libcurl to make the internet request.
- */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,7 +12,7 @@ struct Memory {
     size_t size;
 };
 
-/* This function stores the API response in memory. */
+
 size_t save_response(void *contents, size_t size, size_t count, void *user_data) {
     size_t total_size = size * count;
     struct Memory *memory = (struct Memory *)user_data;
@@ -35,12 +30,10 @@ size_t save_response(void *contents, size_t size, size_t count, void *user_data)
     return total_size;
 }
 
-/* Gets a number from a simple JSON key-value pair. */
 double get_number(const char *json, const char *key) {
     char search_key[80];
     snprintf(search_key, sizeof(search_key), "\"%s\":", key);
 
-    /* Search inside the "current" object, not the units object. */
     const char *current = strstr(json, "\"current\":");
     if (current == NULL) {
         return -9999;
@@ -55,7 +48,6 @@ double get_number(const char *json, const char *key) {
     return strtod(position, NULL);
 }
 
-/* Converts common weather codes into simple words. */
 const char *weather_description(int code) {
     if (code == 0) return "Clear sky";
     if (code == 1 || code == 2) return "Mainly clear / partly cloudy";
